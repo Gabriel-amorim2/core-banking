@@ -5,7 +5,8 @@ CREATE TABLE accounts (
                           balance     NUMERIC(19,4)  NOT NULL DEFAULT 0,
                           status      VARCHAR(20)    NOT NULL DEFAULT 'ACTIVE',
                           created_at  TIMESTAMPTZ    NOT NULL DEFAULT now(),
-                          CONSTRAINT chk_balance_non_negative CHECK (balance >= 0)
+                          CONSTRAINT chk_balance_non_negative CHECK (balance >= 0),
+                          CONSTRAINT chk_account_status CHECK (status IN ('ACTIVE','INACTIVE','SUSPENDED', 'CLOSED'))
 );
 CREATE INDEX idx_accounts_user ON accounts (user_id);
 

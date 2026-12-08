@@ -45,5 +45,15 @@ public class RestHandlerExeption {
         problemDetail.setTitle("Account Already Exists");
         return problemDetail;
     }
+
+    @ExceptionHandler(Exception.class)
+    public ProblemDetail Exception(Exception exception) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "An unexpected error occurred"
+        );
+        problemDetail.setTitle("internal problem");
+        return problemDetail;
+    }
 }
 

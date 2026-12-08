@@ -8,8 +8,7 @@ import java.math.BigDecimal;
 public class AccountMapper {
 
     public static Account mapAccount(AccountRequest dto) {
-        if (dto == null) return null;
-
+        if (dto == null) throw new IllegalArgumentException("Account request cannot be null");
         Account account = new Account();
         account.setUserId(dto.getUserId());
         account.setBalance(BigDecimal.ZERO);

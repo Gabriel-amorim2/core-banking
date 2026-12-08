@@ -11,6 +11,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
@@ -30,7 +31,6 @@ public class TransferService {
 
     @Transactional
     public void transfer(UUID from, UUID to, String type, BigDecimal amount, String idempotencyKey){
-
 
         List<UUID> ids = Stream.of(from, to)
                 .sorted()
@@ -53,14 +53,14 @@ public class TransferService {
         }
 
         Transaction transaction = new Transaction();
-        transaction.setTransactionID(UUID.randomUUID());
+        transaction.setId(UUID.randomUUID());
         transaction.setType(TransactionType.valueOf(type));
         transaction.setIdempotencyKey(idempotencyKey);
-        transaction.setCreatedAt(LocalDateTime.now());
+        transaction.setCreatedAt(Instant.now());
         transaction.setStatus(TransactionStatus.PENDING);
 
-        LedgerEntry debit =buildEntry(transaction.getTransactionID(),from,EntryType.DEBIT, amount);
-        LedgerEntry credit= buildEntry(transaction.getTransactionID(),to,EntryType.CREDIT, amount);
+        LedgerEntry debit= buildEntry(transaction.getId(),from,EntryType.DEBIT, amount);
+        LedgerEntry credit= buildEntry(transaction.getId(),to,EntryType.CREDIT, amount);
 
         post(transaction,List.of(debit,credit));
     }
@@ -103,7 +103,7 @@ public class TransferService {
         lRepository.saveAll(entries);
 
         transaction.setStatus(TransactionStatus.COMPLETED);
-        transaction.setCompletedAt(LocalDateTime.now());
+        transaction.setCompletedAt(Instant.now());
 
         tRepository.save(transaction);
     }

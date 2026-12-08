@@ -10,19 +10,21 @@ import java.util.UUID;
 
 @Entity
 @Data
-@Table(name="transections_ledger")
+@Table(name="ledger_entries")
 @Immutable
 public class LedgerEntry {
-
-
-
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID pk;
+    private UUID id;
+    @Column(nullable = false)
     private UUID transaction_id;
+    @Column(nullable = false)
     private UUID accountId;
+    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private EntryType type; // DEBIT ou CREDIT
+    @Column(nullable = false)
     private BigDecimal amount;
+    @Column(nullable = false)
     private LocalDateTime createdAt;
 }

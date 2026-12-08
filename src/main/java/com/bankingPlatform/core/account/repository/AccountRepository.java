@@ -12,10 +12,14 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface AccountRepository extends JpaRepository<Account,UUID> {
+    
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT a FROM Account a WHERE a.id IN :ids")
     List<Account> findAllByIdForUpdate(@Param("ids") List<UUID> id);
+
     Optional<Account> findByUserId(UUID userId);
+
     void deleteByUserId(UUID userId);
+
 
 }
