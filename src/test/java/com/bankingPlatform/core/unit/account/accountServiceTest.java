@@ -1,4 +1,4 @@
-package com.bankingPlatform.core.account;
+package com.bankingPlatform.core.unit.account;
 
 import com.bankingPlatform.core.account.dto.AccountRequest;
 import com.bankingPlatform.core.account.dto.AccountResponse;
