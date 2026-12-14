@@ -63,6 +63,8 @@ public class TransferService {
         LedgerEntry credit= buildEntry(transaction.getId(),to,EntryType.CREDIT, amount);
 
         post(transaction,List.of(debit,credit));
+        origin.credit(credit.getAmount());
+        destination.debit(debit.getAmount());
     }
 
     private void post(Transaction transaction, List<LedgerEntry> entries){
@@ -101,6 +103,8 @@ public class TransferService {
         }
 
         lRepository.saveAll(entries);
+
+
 
         transaction.setStatus(TransactionStatus.COMPLETED);
         transaction.setCompletedAt(Instant.now());

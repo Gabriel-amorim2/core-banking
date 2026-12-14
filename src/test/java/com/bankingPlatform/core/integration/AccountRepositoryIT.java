@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -72,6 +73,25 @@ public class AccountRepositoryIT extends ItegrationTest {
                 accountRepository.findByUserId(userId);
 
         assertTrue(result.isEmpty());
+    }
+
+    @Test
+    @Transactional
+    void shouldFindAccountsByIdsForUpdate(){
+
+        UUID userId1 = UUID.randomUUID();
+        UUID userId2 = UUID.randomUUID();
+
+        Account account1 = createdAccount(userId1);
+        Account account2 = createdAccount(userId2);
+
+        accountRepository.saveAllAndFlush(List.of(account1,account2));
+
+        List<Account> allByIdForUpdate = accountRepository.findAllByIdForUpdate(List.of(account1.getId(), account2.getId()));
+
+        assertTrue(allByIdForUpdate.stream().anyMatch(account -> account.getId().equals(account2.getId())));
+        assertTrue(allByIdForUpdate.stream().anyMatch(account -> account.getId().equals(account2.getId())));
+
     }
 
     public Account createdAccount(UUID userId){
